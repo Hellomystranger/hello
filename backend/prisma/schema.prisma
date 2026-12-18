@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AnonymousUser {
+  id        String   @id @default(cuid())
+  publicId  String   @unique
+  createdAt DateTime @default(now())
+  bannedAt  DateTime?
+  banUntil  DateTime?
+  reports   UserReport[] @relation("reported")
+  submitted UserReport[] @relation("reporter")
+  blocks    UserBlock[] @relation("blocker")
+  blockedBy UserBlock[] @relation("blocked")
+  sessions  AnonymousSession[]
+}
+
+model AnonymousSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      AnonymousUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model ChatRoom {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  endedAt   DateTime?
+  participants ChatParticipant[]
+}
+
+model ChatParticipant {
+  id       String @id @default(cuid())
+  roomId   String
+  room     ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId   String
+  joinedAt DateTime @default(now())
+  leftAt   DateTime?
+  @@unique([roomId, userId])
+}
+
+model UserReport {
+  id        String   @id @default(cuid())
+  reporterId String
+  reporter  AnonymousUser @relation("reporter", fields: [reporterId], references: [id])
+  reportedId String
+  reported  AnonymousUser @relation("reported", fields: [reportedId], references: [id])
+  category  String
+  details   String?
+  status    String @default("open")
+  createdAt DateTime @default(now())
+  @@index([status, createdAt])
+}
+
+model UserBlock {
+  id        String   @id @default(cuid())
+  blockerId String
+  blocker   AnonymousUser @relation("blocker", fields: [blockerId], references: [id])
+  blockedId String
+  blocked   AnonymousUser @relation("blocked", fields: [blockedId], references: [id])
+  createdAt DateTime @default(now())
+  @@unique([blockerId, blockedId])
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  passwordHash String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
+
+model AppSettings {
+  id                 String @id @default("main")
+  maxMessageLength   Int @default(1000)
+  messageRateLimit   Int @default(20)
+  matchingTimeoutSec Int @default(60)
+  maintenanceMode    Boolean @default(false)
+  turnstileEnabled   Boolean @default(false)
+}

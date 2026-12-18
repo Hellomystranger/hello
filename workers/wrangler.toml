@@ -1,0 +1,19 @@
+name = "hellostranger-api"
+main = "worker.js"
+compatibility_date = "2026-12-18"
+
+[durable_objects]
+bindings = [
+  { name = "CHAT_COORDINATOR", class_name = "ChatCoordinator" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatCoordinator"]
+
+[vars]
+FRONTEND_URL = "https://hellostranger.chat"
+
+# Set these secrets with Wrangler:
+# npx wrangler secret put SESSION_SECRET
+# npx wrangler secret put ADMIN_PASSWORD

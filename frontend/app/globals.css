@@ -1,0 +1,341 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f7f8f5;
+  --foreground: #17211d;
+  --surface: #ffffff;
+  --surface-soft: #eef2ee;
+  --border: #e2e8e4;
+  --muted: #66736d;
+}
+
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --background: #111713;
+  --foreground: #edf5f0;
+  --surface: #19211d;
+  --surface-soft: #202923;
+  --border: #303b35;
+  --muted: #b0beb6;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.surface {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.muted { color: var(--muted); }
+
+input,
+textarea,
+select {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.site-section-alt {
+  background: #f1f4f1;
+  border-color: var(--border);
+}
+
+.dark .site-section-alt {
+  background: #19211d;
+  border-color: var(--border);
+}
+
+.how-step-number {
+  background: #e8f3ec;
+  color: #17211d;
+  border: 1px solid #cfe0d5;
+}
+
+.dark .how-step-number {
+  background: #303b35;
+  color: #edf5f0;
+  border-color: #4a5951;
+}
+
+.cancel-search {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.start-chat-button {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid #17211d;
+}
+
+:root[data-theme="dark"] .start-chat-button {
+  background: #17211d;
+  border: 2px solid #8ecdaa;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .start-chat-button {
+  background: #17211d;
+  border: 2px solid #17211d;
+  color: #ffffff;
+}
+
+
+.preview-card-title {
+  color: #17211d;
+  font-weight: 700;
+}
+
+:root[data-theme="light"] .stranger-left-label,
+:root[data-theme="dark"] .stranger-left-label {
+  color: #dc2626;
+}
+
+.dark .preview-card-title {
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] .new-chat-button {
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .new-chat-button {
+  color: #17211d;
+}
+
+:root[data-theme="light"] .stranger-card-button {
+  color: #17211d;
+}
+
+:root[data-theme="dark"] .stranger-card-button {
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] .outgoing-message {
+  background: #17211d;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .outgoing-message p {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .outgoing-message,
+:root[data-theme="light"] .outgoing-message p,
+:root[data-theme="light"] .outgoing-message span {
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .message-status {
+  color: #66736d;
+}
+
+:root[data-theme="dark"] .message-status {
+  color: #b0beb6;
+}
+
+:root[data-theme="light"] .incoming-message {
+  background: #eef2ee;
+  color: #17211d;
+}
+
+:root[data-theme="dark"] .outgoing-message {
+  background: #8ecdaa;
+  color: #17211d;
+}
+
+:root[data-theme="dark"] .incoming-message {
+  background: #303b35;
+  color: #edf5f0;
+}
+
+.chat-menu-panel {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.chat-menu-row {
+  color: var(--foreground);
+}
+
+:root[data-theme="light"] .chat-menu-row:hover {
+  background: #eef3ef;
+}
+
+:root[data-theme="dark"] .chat-menu-row:hover {
+  background: #202923;
+}
+
+:root[data-theme="light"] .chat-menu-button {
+  background: #ffffff;
+  border-color: #d8e2dc;
+  color: #17211d;
+}
+
+:root[data-theme="light"] .chat-back-button {
+  background: #ffffff !important;
+  color: #17211d !important;
+}
+
+:root[data-theme="light"] .chat-back-button:hover {
+  background: #eef3ef !important;
+  color: #17211d !important;
+}
+
+:root[data-theme="dark"] .chat-back-button {
+  background: #202923 !important;
+  color: #edf5f0 !important;
+}
+
+:root[data-theme="dark"] .chat-back-button:hover {
+  background: #303b35 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .chat-menu-button {
+  background: #202923;
+  border-color: #4a5951;
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] .confirm-dialog-card {
+  background: #ffffff;
+  color: #17211d;
+}
+
+:root[data-theme="dark"] .confirm-dialog-card {
+  background: #19211d;
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] .confirm-dialog-text {
+  color: #17211d !important;
+}
+
+:root[data-theme="dark"] .confirm-dialog-text {
+  color: #edf5f0 !important;
+}
+
+:root[data-theme="light"] .confirm-dialog-card p,
+:root[data-theme="light"] .confirm-dialog-card h2,
+:root[data-theme="light"] .confirm-dialog-card {
+  color: #17211d;
+}
+
+:root[data-theme="dark"] .confirm-dialog-card p,
+:root[data-theme="dark"] .confirm-dialog-card h2,
+:root[data-theme="dark"] .confirm-dialog-card {
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] .confirm-dialog-cancel {
+  color: #17211d !important;
+}
+
+:root[data-theme="dark"] .confirm-dialog-cancel {
+  color: #edf5f0 !important;
+}
+
+:root[data-theme="light"] .confirm-next-button,
+:root[data-theme="dark"] .confirm-next-button {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .find-another-button {
+  background: #17211d;
+  border: 2px solid #17211d;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .find-another-button {
+  background: #17211d;
+  border: 2px solid #8ecdaa;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .chat-footer-next {
+  background: #ffffff;
+  border-color: #d8e2dc;
+  color: #17211d;
+}
+
+
+:root[data-theme="dark"] .chat-footer-next {
+  background: #202923;
+  border-color: #4a5951;
+  color: #edf5f0;
+}
+
+:root[data-theme="light"] main.fixed {
+  background: #f7f8f5 !important;
+  color: #17211d !important;
+}
+
+:root[data-theme="light"] main.fixed section {
+  background: #ffffff !important;
+  color: #17211d !important;
+  border-color: #e2e8e4;
+}
+
+:root[data-theme="light"] main.fixed h2,
+:root[data-theme="light"] main.fixed p,
+:root[data-theme="light"] main.fixed span,
+:root[data-theme="light"] main.fixed button {
+  color: #17211d;
+}
+
+:root[data-theme="dark"] main.fixed {
+  background: #111713 !important;
+  color: #edf5f0 !important;
+}
+
+:root[data-theme="dark"] main.fixed section {
+  background: #19211d !important;
+  color: #edf5f0 !important;
+  border-color: #303b35;
+}
+
+:root[data-theme="dark"] main.fixed h2,
+:root[data-theme="dark"] main.fixed p,
+:root[data-theme="dark"] main.fixed span,
+:root[data-theme="dark"] main.fixed button {
+  color: #edf5f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+  }
+}
