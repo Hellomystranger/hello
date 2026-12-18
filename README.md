@@ -2,7 +2,7 @@
 
 Anonymous, real-time text chat with random matching.
 
-## Technology
+## Technologya
 
 - Next.js, React, TypeScript
 - Supabase Realtime
